@@ -39,6 +39,8 @@ class MainActivity : AppCompatActivity() {
         records.add(Record(12, "Pepe"))
         records.add(Record(42, "Laura"))
 
+        records.sortBy { it.intents }
+
         // Inicialitzem l'ArrayAdapter amb el layout pertinent
         adapter = object : ArrayAdapter<Record>(this,R.layout.fragment_list_item,records)
         {
@@ -85,6 +87,8 @@ class MainActivity : AppCompatActivity() {
                         records.add(Record(intents.text.toString().toInt(), name.text.toString()))
                         Toast.makeText(this, "Record desat correctament", Toast.LENGTH_SHORT).show()
                         dialog.dismiss()
+                        records.sortBy { it.intents }
+                        adapter.notifyDataSetChanged()
                     }
                     Toast.makeText(this, "Record no serà desat", Toast.LENGTH_LONG).show()
                     dialog.dismiss()
